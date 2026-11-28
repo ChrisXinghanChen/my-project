@@ -1,0 +1,26 @@
+# West manifest for the STM32N6 edge-AI project (T2 topology: this repo is the manifest repo).
+manifest:
+  version: "1.2"
+
+  # tflite-micro lives in zephyr's "optional" group, which is disabled by default.
+  group-filter: [+optional]
+
+  remotes:
+    - name: zephyrproject
+      url-base: https://github.com/zephyrproject-rtos
+
+  projects:
+    - name: zephyr
+      remote: zephyrproject
+      revision: v4.5.0          # requires Zephyr SDK 1.0.1
+      import:
+        # Only fetch the modules this project needs.
+        name-allowlist:
+          - cmsis
+          - cmsis_6
+          - cmsis-nn
+          - hal_stm32
+          - tflite-micro
+
+  self:
+    path: fall-detect
