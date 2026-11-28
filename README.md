@@ -39,6 +39,15 @@ pip install -r zephyr/scripts/requirements-base.txt \
 cd ~/Development/n6-edge-ai && source fall-detect/env.sh
 ```
 
+## Build and flash the app
+
+```bash
+west build -p -b nucleo_n657x0_q fall-detect/app -d build/fall-detect
+west flash -d build/fall-detect
+```
+
+Console (ST-LINK virtual COM port, 115200 8N1): `/dev/ttyACM0` once the ST-LINK is attached to WSL.
+
 ## Build and flash (blinky smoke test)
 
 ```bash
